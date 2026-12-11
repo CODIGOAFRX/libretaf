@@ -209,7 +209,44 @@ function renderDay() {
     }
 }
 
+// Desplegable de día en Próximas: mañana, pasado y las dos semanas siguientes, más «Otra fecha…».
+let daySelectFor = '';
+function fillDaySelect() {
+    if (daySelectFor === state.today) return;
+    daySelectFor = state.today;
+    const select = $('#up-day');
+    const previous = select.value;
+    const options = [];
+    for (let offset = 1; offset <= 14; offset += 1) {
+        const iso = addDays(state.today, offset);
+        const parts = dayParts(iso);
+        const label = offset === 1 ? `Mañana · ${parts.weekday.slice(0, 3)} ${parts.num}`
+            : offset === 2 ? `Pasado mañana · ${parts.weekday.slice(0, 3)} ${parts.num}`
+            : `${capitalize(parts.weekday)} ${parts.num}${offset > 7 ? ` de ${parts.month}` : ''}`;
+        options.push(el('option', { value: iso, text: label }));
+    }
+    options.push(el('option', { value: 'other', text: 'Otra fecha…' }));
+    select.replaceChildren(...options);
+    select.value = [...select.options].some(option => option.value === previous) ? previous : addDays(state.today, 1);
+    $('#up-date').min = addDays(state.today, 1);
+    syncDayDate();
+}
+
+function syncDayDate() {
+    const other = $('#up-day').value === 'other';
+    const date = $('#up-date');
+    date.hidden = !other;
+    if (other && !date.value) date.value = addDays(state.today, 15);
+}
+
+function upcomingDue() {
+    const value = $('#up-day').value;
+    if (value !== 'other') return value || addDays(state.today, 1);
+    return $('#up-date').value || addDays(state.today, 1);
+}
+
 function renderUpcoming() {
+    fillDaySelect();
     const groups = new Map();
     for (const task of allTasks()) {
         if (!task.due || task.due <= state.today) continue;
@@ -388,12 +425,13 @@ async function addTask(form) {
     if (/\s!$/.test(title) || title === '!') { priority = true; title = title.replace(/\s*!$/, '').trim(); }
     if (!title) return;
     const where = form.dataset.add;
-    const due = where === 'day' ? (state.day || state.today) : where === 'upcoming' ? addDays(state.today, 1) : null;
+    const due = where === 'day' ? (state.day || state.today) : where === 'upcoming' ? upcomingDue() : null;
     input.value = '';
     try {
         const { task } = await api('/tasks', { method: 'POST', body: { title, due, priority } });
         upsertTask(task);
         render();
+        if (where === 'upcoming') toast(task.due === state.today ? `Añadida a hoy: «${task.title}»` : `Añadida para ${dueLabel(task.due).toLowerCase()}: «${task.title}»`);
     } catch (error) {
         input.value = title;
         toast(error.message);
@@ -923,6 +961,18 @@ function focusAdd() {
     const target = { hoy: 'day', proximas: 'upcoming', 'sin-fecha': 'nodate' }[state.view] || 'day';
     requestAnimationFrame(() => $(`[data-add="${target}"] input`).focus());
 }
+
+$('#up-day').addEventListener('change', () => {
+    syncDayDate();
+    if ($('#up-day').value === 'other') {
+        const date = $('#up-date');
+        date.focus();
+        try { date.showPicker(); } catch { /* sin showPicker: se elige escribiendo */ }
+    } else {
+        $('[data-add="upcoming"] input[name="title"]').focus();
+    }
+});
+$('#up-date').addEventListener('change', () => $('[data-add="upcoming"] input[name="title"]').focus());
 
 $('#notes-q').addEventListener('input', event => { state.noteQuery = event.target.value; renderNotes(); });
 

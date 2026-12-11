@@ -17,8 +17,8 @@
 <meta name="apple-mobile-web-app-title" content="LibretAF">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="app.css?v=6">
-<script src="app.js?v=4" type="module"></script>
+<link rel="stylesheet" href="app.css?v=8">
+<script src="app.js?v=5" type="module"></script>
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" focusable="false">
@@ -135,9 +135,13 @@
       </header>
       <form class="add" data-add="upcoming">
         <label class="add-row"><svg class="add-icon" aria-hidden="true"><use href="#i-plus"/></svg>
-          <span class="visually-hidden">Nueva tarea para mañana</span>
-          <input name="title" type="text" maxlength="500" autocomplete="off" enterkeyhint="done" placeholder="Añadir tarea para mañana">
+          <span class="visually-hidden">Nueva tarea</span>
+          <input name="title" type="text" maxlength="500" autocomplete="off" enterkeyhint="done" placeholder="Añadir tarea">
         </label>
+        <label class="visually-hidden" for="up-day">Para qué día</label>
+        <select id="up-day" class="day-select" name="day"></select>
+        <label class="visually-hidden" for="up-date">Otra fecha</label>
+        <input id="up-date" class="day-date" type="date" hidden>
       </form>
       <div id="up-groups"></div>
       <div class="empty" id="up-empty" hidden></div>

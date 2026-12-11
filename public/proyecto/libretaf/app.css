@@ -253,8 +253,41 @@ input:-webkit-autofill { -webkit-text-fill-color: var(--ink); box-shadow: 0 0 0 
 
 /* ---------- añadir ---------- */
 
-.add { border-bottom: 1px solid var(--rule); }
-.add-row { display: flex; align-items: center; gap: 12px; cursor: text; }
+.add { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--rule); }
+.add-row { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; cursor: text; }
+
+/* El día de una tarea nueva en Próximas: un select nativo (en el iPhone sale la ruleta del sistema) */
+.day-select, .day-date {
+  flex: none; min-height: 36px; padding: 0 30px 0 12px; max-width: 46%;
+  border: 1px solid var(--rule-2); border-radius: var(--radius); background-color: var(--paper);
+  font-size: 14px; font-weight: 550; color: var(--ink); cursor: pointer;
+  transition: border-color 150ms, background-color 150ms;
+  &:hover { background-color: var(--hover); }
+  &:focus-visible { outline: none; border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+}
+.day-select {
+  appearance: none; text-overflow: ellipsis;
+  background: var(--paper) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23737373' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M7 10l5 5 5-5'/></svg>") no-repeat right 8px center / 16px;
+}
+.day-date { width: auto !important; min-height: 36px !important; padding: 0 10px !important; font-size: 14px !important; }
+/* En escritorio, el desplegable con el mismo papel y los mismos filetes que la app */
+@supports (appearance: base-select) {
+  @media (pointer: fine) {
+    .day-select, .day-select::picker(select) { appearance: base-select; }
+    .day-select { background-image: none; padding-right: 10px; display: inline-flex; align-items: center; gap: 6px; }
+    .day-select::picker-icon { color: var(--ink-3); }
+    .day-select::picker(select) {
+      margin-top: 4px; padding: 4px; border: 1px solid var(--rule-2); border-radius: 10px;
+      background: var(--paper); color: var(--ink); box-shadow: 0 16px 40px -16px rgb(0 0 0 / 0.3);
+      max-height: min(360px, 60vh);
+    }
+    .day-select option { padding: 7px 10px; border-radius: 6px; font-size: 14px; cursor: pointer; }
+    .day-select option:hover, .day-select option:focus-visible { background: var(--hover); outline: none; }
+    .day-select option:checked { font-weight: 650; }
+    .day-select option::checkmark { color: var(--ink); }
+    .day-select option[value="other"] { border-top: 1px solid var(--rule); margin-top: 4px; padding-top: 9px; border-radius: 0 0 6px 6px; }
+  }
+}
 .add-icon { color: var(--ink-3); margin-left: 0; }
 .add input {
   border: 0; padding: 14px 0; min-height: 52px; background: transparent; font-size: 16px; box-shadow: none !important;
@@ -483,6 +516,10 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover { opacity: 1; }
   .date-side { justify-items: end; margin-left: auto; }
   .tally b { font-size: 24px; }
   .page-head { padding-top: 22px; flex-wrap: wrap; }
+  /* En Próximas, el título ocupa la línea y el día baja debajo */
+  [data-add="upcoming"] { flex-wrap: wrap; padding-bottom: 12px; }
+  [data-add="upcoming"] .add-row { flex-basis: 100%; }
+  [data-add="upcoming"] .day-select { max-width: none; margin-left: 32px; }
   .search { width: 100%; }
   .task { grid-template-columns: auto minmax(0, 1fr); }
   .task-meta { grid-column: 2; padding-top: 4px; flex-wrap: wrap; row-gap: 2px; }
