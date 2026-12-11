@@ -923,7 +923,6 @@ function focusAdd() {
     const target = { hoy: 'day', proximas: 'upcoming', 'sin-fecha': 'nodate' }[state.view] || 'day';
     requestAnimationFrame(() => $(`[data-add="${target}"] input`).focus());
 }
-$('#fab').addEventListener('click', focusAdd);
 
 $('#notes-q').addEventListener('input', event => { state.noteQuery = event.target.value; renderNotes(); });
 
