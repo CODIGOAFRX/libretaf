@@ -1,0 +1,598 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T12:40:00+00:00",
+  "title": "Design System: LibretAF",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Papel",
+        "canonical": "light-dark() en :root de app.css (--paper)",
+        "tonalRamp": [
+          "oklch(18% 0 0)",
+          "oklch(28% 0 0)",
+          "oklch(40% 0 0)",
+          "oklch(52% 0 0)",
+          "oklch(64% 0 0)",
+          "oklch(76% 0 0)",
+          "oklch(88% 0.003 100)",
+          "oklch(96% 0.003 100)"
+        ]
+      },
+      "paper-dark": {
+        "role": "neutral",
+        "displayName": "Papel (oscuro)",
+        "tonalRamp": [
+          "oklch(18% 0 0)",
+          "oklch(28% 0 0)",
+          "oklch(40% 0 0)",
+          "oklch(52% 0 0)",
+          "oklch(64% 0 0)",
+          "oklch(76% 0 0)",
+          "oklch(88% 0.003 100)",
+          "oklch(96% 0.003 100)"
+        ]
+      },
+      "paper-2": {
+        "role": "neutral",
+        "displayName": "Papel de la columna",
+        "canonical": "light-dark() en :root de app.css (--paper-2)",
+        "tonalRamp": [
+          "oklch(18% 0 0)",
+          "oklch(28% 0 0)",
+          "oklch(40% 0 0)",
+          "oklch(52% 0 0)",
+          "oklch(64% 0 0)",
+          "oklch(76% 0 0)",
+          "oklch(88% 0.003 100)",
+          "oklch(96% 0.003 100)"
+        ]
+      },
+      "paper-2-dark": {
+        "role": "neutral",
+        "displayName": "Papel de la columna (oscuro)",
+        "tonalRamp": [
+          "oklch(18% 0 0)",
+          "oklch(28% 0 0)",
+          "oklch(40% 0 0)",
+          "oklch(52% 0 0)",
+          "oklch(64% 0 0)",
+          "oklch(76% 0 0)",
+          "oklch(88% 0.003 100)",
+          "oklch(96% 0.003 100)"
+        ]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Mesa",
+        "canonical": "light-dark() en :root de app.css (--canvas)",
+        "tonalRamp": [
+          "oklch(18% 0 0)",
+          "oklch(28% 0 0)",
+          "oklch(40% 0 0)",
+          "oklch(52% 0 0)",
+          "oklch(64% 0 0)",
+          "oklch(76% 0 0)",
+          "oklch(88% 0.003 100)",
+          "oklch(96% 0.003 100)"
+        ]
+      },
+      "canvas-dark": {
+        "role": "neutral",
+        "displayName": "Mesa (oscuro)",
+        "tonalRamp": [
+          "oklch(18% 0 0)",
+          "oklch(28% 0 0)",
+          "oklch(40% 0 0)",
+          "oklch(52% 0 0)",
+          "oklch(64% 0 0)",
+          "oklch(76% 0 0)",
+          "oklch(88% 0.003 100)",
+          "oklch(96% 0.003 100)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "light-dark() en :root de app.css (--ink)",
+        "tonalRamp": [
+          "oklch(18% 0 0)",
+          "oklch(28% 0 0)",
+          "oklch(40% 0 0)",
+          "oklch(52% 0 0)",
+          "oklch(64% 0 0)",
+          "oklch(76% 0 0)",
+          "oklch(88% 0.003 100)",
+          "oklch(96% 0.003 100)"
+        ]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Tinta (oscuro)",
+        "tonalRamp": [
+          "oklch(18% 0 0)",
+          "oklch(28% 0 0)",
+          "oklch(40% 0 0)",
+          "oklch(52% 0 0)",
+          "oklch(64% 0 0)",
+          "oklch(76% 0 0)",
+          "oklch(88% 0.003 100)",
+          "oklch(96% 0.003 100)"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Tinta segunda",
+        "canonical": "light-dark() en :root de app.css (--ink-2)",
+        "tonalRamp": [
+          "oklch(18% 0 0)",
+          "oklch(28% 0 0)",
+          "oklch(40% 0 0)",
+          "oklch(52% 0 0)",
+          "oklch(64% 0 0)",
+          "oklch(76% 0 0)",
+          "oklch(88% 0.003 100)",
+          "oklch(96% 0.003 100)"
+        ]
+      },
+      "ink-2-dark": {
+        "role": "neutral",
+        "displayName": "Tinta segunda (oscuro)",
+        "tonalRamp": [
+          "oklch(18% 0 0)",
+          "oklch(28% 0 0)",
+          "oklch(40% 0 0)",
+          "oklch(52% 0 0)",
+          "oklch(64% 0 0)",
+          "oklch(76% 0 0)",
+          "oklch(88% 0.003 100)",
+          "oklch(96% 0.003 100)"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Tinta tercera",
+        "canonical": "light-dark() en :root de app.css (--ink-3)",
+        "tonalRamp": [
+          "oklch(18% 0 0)",
+          "oklch(28% 0 0)",
+          "oklch(40% 0 0)",
+          "oklch(52% 0 0)",
+          "oklch(64% 0 0)",
+          "oklch(76% 0 0)",
+          "oklch(88% 0.003 100)",
+          "oklch(96% 0.003 100)"
+        ]
+      },
+      "ink-3-dark": {
+        "role": "neutral",
+        "displayName": "Tinta tercera (oscuro)",
+        "tonalRamp": [
+          "oklch(18% 0 0)",
+          "oklch(28% 0 0)",
+          "oklch(40% 0 0)",
+          "oklch(52% 0 0)",
+          "oklch(64% 0 0)",
+          "oklch(76% 0 0)",
+          "oklch(88% 0.003 100)",
+          "oklch(96% 0.003 100)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Filete",
+        "canonical": "light-dark() en :root de app.css (--rule)",
+        "tonalRamp": [
+          "oklch(18% 0 0)",
+          "oklch(28% 0 0)",
+          "oklch(40% 0 0)",
+          "oklch(52% 0 0)",
+          "oklch(64% 0 0)",
+          "oklch(76% 0 0)",
+          "oklch(88% 0.003 100)",
+          "oklch(96% 0.003 100)"
+        ]
+      },
+      "rule-dark": {
+        "role": "neutral",
+        "displayName": "Filete (oscuro)",
+        "tonalRamp": [
+          "oklch(18% 0 0)",
+          "oklch(28% 0 0)",
+          "oklch(40% 0 0)",
+          "oklch(52% 0 0)",
+          "oklch(64% 0 0)",
+          "oklch(76% 0 0)",
+          "oklch(88% 0.003 100)",
+          "oklch(96% 0.003 100)"
+        ]
+      },
+      "rule-2": {
+        "role": "neutral",
+        "displayName": "Filete fuerte",
+        "canonical": "light-dark() en :root de app.css (--rule-2)",
+        "tonalRamp": [
+          "oklch(18% 0 0)",
+          "oklch(28% 0 0)",
+          "oklch(40% 0 0)",
+          "oklch(52% 0 0)",
+          "oklch(64% 0 0)",
+          "oklch(76% 0 0)",
+          "oklch(88% 0.003 100)",
+          "oklch(96% 0.003 100)"
+        ]
+      },
+      "rule-2-dark": {
+        "role": "neutral",
+        "displayName": "Filete fuerte (oscuro)",
+        "tonalRamp": [
+          "oklch(18% 0 0)",
+          "oklch(28% 0 0)",
+          "oklch(40% 0 0)",
+          "oklch(52% 0 0)",
+          "oklch(64% 0 0)",
+          "oklch(76% 0 0)",
+          "oklch(88% 0.003 100)",
+          "oklch(96% 0.003 100)"
+        ]
+      },
+      "hover": {
+        "role": "neutral",
+        "displayName": "Roce",
+        "canonical": "light-dark() en :root de app.css (--hover)",
+        "tonalRamp": [
+          "oklch(18% 0 0)",
+          "oklch(28% 0 0)",
+          "oklch(40% 0 0)",
+          "oklch(52% 0 0)",
+          "oklch(64% 0 0)",
+          "oklch(76% 0 0)",
+          "oklch(88% 0.003 100)",
+          "oklch(96% 0.003 100)"
+        ]
+      },
+      "hover-dark": {
+        "role": "neutral",
+        "displayName": "Roce (oscuro)",
+        "tonalRamp": [
+          "oklch(18% 0 0)",
+          "oklch(28% 0 0)",
+          "oklch(40% 0 0)",
+          "oklch(52% 0 0)",
+          "oklch(64% 0 0)",
+          "oklch(76% 0 0)",
+          "oklch(88% 0.003 100)",
+          "oklch(96% 0.003 100)"
+        ]
+      },
+      "taco-red": {
+        "role": "primary",
+        "displayName": "Rojo de taco",
+        "canonical": "light-dark() en :root de app.css (--red)",
+        "tonalRamp": [
+          "oklch(22% 0.07 30)",
+          "oklch(32% 0.12 30)",
+          "oklch(43% 0.16 30)",
+          "oklch(54% 0.19 31)",
+          "oklch(64% 0.19 32)",
+          "oklch(75% 0.13 32)",
+          "oklch(86% 0.07 32)",
+          "oklch(95% 0.025 32)"
+        ]
+      },
+      "taco-red-dark": {
+        "role": "primary",
+        "displayName": "Rojo de taco (oscuro)",
+        "tonalRamp": [
+          "oklch(22% 0.07 30)",
+          "oklch(32% 0.12 30)",
+          "oklch(43% 0.16 30)",
+          "oklch(54% 0.19 31)",
+          "oklch(64% 0.19 32)",
+          "oklch(75% 0.13 32)",
+          "oklch(86% 0.07 32)",
+          "oklch(95% 0.025 32)"
+        ]
+      },
+      "red-wash": {
+        "role": "primary",
+        "displayName": "Lavado rojo",
+        "canonical": "light-dark() en :root de app.css (--red-wash)",
+        "tonalRamp": [
+          "oklch(22% 0.07 30)",
+          "oklch(32% 0.12 30)",
+          "oklch(43% 0.16 30)",
+          "oklch(54% 0.19 31)",
+          "oklch(64% 0.19 32)",
+          "oklch(75% 0.13 32)",
+          "oklch(86% 0.07 32)",
+          "oklch(95% 0.025 32)"
+        ]
+      },
+      "red-wash-dark": {
+        "role": "primary",
+        "displayName": "Lavado rojo (oscuro)",
+        "tonalRamp": [
+          "oklch(22% 0.07 30)",
+          "oklch(32% 0.12 30)",
+          "oklch(43% 0.16 30)",
+          "oklch(54% 0.19 31)",
+          "oklch(64% 0.19 32)",
+          "oklch(75% 0.13 32)",
+          "oklch(86% 0.07 32)",
+          "oklch(95% 0.025 32)"
+        ]
+      },
+      "fresh": {
+        "role": "neutral",
+        "displayName": "Tinta fresca",
+        "canonical": "light-dark() en :root de app.css (--fresh)",
+        "tonalRamp": [
+          "oklch(20% 0.01 95)",
+          "oklch(32% 0.015 95)",
+          "oklch(45% 0.02 95)",
+          "oklch(58% 0.025 95)",
+          "oklch(70% 0.025 95)",
+          "oklch(81% 0.02 95)",
+          "oklch(90% 0.015 95)",
+          "oklch(96.5% 0.012 95)"
+        ]
+      },
+      "fresh-dark": {
+        "role": "neutral",
+        "displayName": "Tinta fresca (oscuro)",
+        "tonalRamp": [
+          "oklch(20% 0.01 95)",
+          "oklch(32% 0.015 95)",
+          "oklch(45% 0.02 95)",
+          "oklch(58% 0.025 95)",
+          "oklch(70% 0.025 95)",
+          "oklch(81% 0.02 95)",
+          "oklch(90% 0.015 95)",
+          "oklch(96.5% 0.012 95)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Numeral",
+        "purpose": "El número del día: título de la vista Hoy y de la hoja de acceso; 52 px en las cabeceras de Próximas."
+      },
+      "headline": {
+        "displayName": "Título de página",
+        "purpose": "Próximas, Sin fecha, Notas y Claves y ajustes."
+      },
+      "month": {
+        "displayName": "Mes",
+        "purpose": "Mes en mayúsculas junto al numeral."
+      },
+      "title": {
+        "displayName": "Título",
+        "purpose": "Diálogos; la marca y el título de acceso usan la misma anchura del 80 %."
+      },
+      "body": {
+        "displayName": "Cuerpo",
+        "purpose": "Interfaz general."
+      },
+      "task": {
+        "displayName": "Tarea",
+        "purpose": "Título de cada tarea."
+      },
+      "label": {
+        "displayName": "Etiqueta",
+        "purpose": "Títulos de grupo y de columna en mayúsculas, en ink-3 (rojo en Vencidas)."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Claves de API, rutas y ejemplos de código."
+      }
+    },
+    "shadows": [
+      {
+        "name": "hoja-acceso",
+        "value": "0 1px 0 var(--rule-2), 0 30px 60px -40px rgb(0 0 0 / 0.35)",
+        "purpose": "La hoja suelta sobre la mesa en la pantalla de acceso."
+      },
+      {
+        "name": "dialogo",
+        "value": "0 0 0 1px var(--rule-2), 0 24px 70px -20px rgb(0 0 0 / 0.4)",
+        "purpose": "Diálogos modales, con velo rgb(10 10 10 / 0.36)."
+      },
+      {
+        "name": "aviso",
+        "value": "0 12px 30px -12px rgb(0 0 0 / 0.4)",
+        "purpose": "Aviso flotante."
+      },
+      {
+        "name": "fab",
+        "value": "0 10px 24px -8px rgb(0 0 0 / 0.45)",
+        "purpose": "Botón + flotante en móvil."
+      },
+      {
+        "name": "segmento",
+        "value": "0 1px 2px rgb(0 0 0 / 0.08), 0 0 0 1px var(--rule)",
+        "purpose": "Segmento activo de Entrar / Crear cuenta."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Curva del sistema: pulsaciones, check, trazo del numeral, diálogos, aviso y vuelta atrás de la hoja."
+      },
+      {
+        "name": "tear-off",
+        "value": "520ms cubic-bezier(0.5, 0, 0.75, 0); origen 8% 0; -1.5deg al 30%, sale a translate(-6%, -40%) rotate(-9deg) y opacidad 0",
+        "purpose": "Arrancar la hoja al avanzar de día (view transition 'sheet')."
+      },
+      {
+        "name": "tear-back",
+        "value": "460ms ease-out del sistema; entra desde translate(-4%, -30%) rotate(-7deg)",
+        "purpose": "Devolver la hoja al retroceder de día."
+      },
+      {
+        "name": "tachar-dia",
+        "value": "520ms ease-out del sistema, 120ms de retraso; scaleX 0 a 1 a -5deg",
+        "purpose": "Trazo rojo sobre el numeral cuando el día queda completo."
+      },
+      {
+        "name": "check",
+        "value": "200ms ease-out del sistema; scale 0 a 1",
+        "purpose": "Palomita del check."
+      },
+      {
+        "name": "dialogo-entra",
+        "value": "260ms ease-out del sistema; desde translateY(8px) scale(0.98)",
+        "purpose": "Entrada de diálogos; velo con fade de 200ms."
+      },
+      {
+        "name": "fresco",
+        "value": "2400ms de fondo --fresh, se apaga en 600ms",
+        "purpose": "Fila recién escrita por un agente."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "sin view transitions, sin trazo ni entradas animadas",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sin-notas",
+        "value": "1180px"
+      },
+      {
+        "name": "movil",
+        "value": "760px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Acción principal de un formulario o diálogo: tinta invertida.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Guardar</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid var(--rule-2);border-radius:8px;background:var(--paper);color:var(--ink);font:600 14px Archivo,ui-sans-serif,system-ui,sans-serif;cursor:pointer;transition:background-color 150ms,border-color 150ms,transform 120ms cubic-bezier(0.16,1,0.3,1)}.ds-btn:hover{background:var(--hover)}.ds-btn:active{transform:scale(0.98)}.ds-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}.ds-btn-primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}.ds-btn-primary:hover{background:color-mix(in oklab,var(--ink) 86%,var(--paper))}"
+    },
+    {
+      "name": "Botón secundario",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Acción secundaria: papel con filete fuerte.",
+      "html": "<button class=\"ds-btn2\">Cancelar</button>",
+      "css": ".ds-btn2{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid var(--rule-2);border-radius:8px;background:var(--paper);color:var(--ink);font:600 14px Archivo,ui-sans-serif,system-ui,sans-serif;cursor:pointer;transition:background-color 150ms,transform 120ms cubic-bezier(0.16,1,0.3,1)}.ds-btn2:hover{background:var(--hover)}.ds-btn2:active{transform:scale(0.98)}.ds-btn2:focus-visible{outline:2px solid var(--ink);outline-offset:2px}"
+    },
+    {
+      "name": "Borrar discreto",
+      "kind": "button",
+      "refersTo": "button-danger-quiet-hover",
+      "description": "Borrar sin gritar: gris en reposo, rojo de taco al pasar.",
+      "html": "<button class=\"ds-btn-dq\">Borrar</button>",
+      "css": ".ds-btn-dq{min-height:40px;padding:0 10px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--ink-2);font:600 14px Archivo,ui-sans-serif,system-ui,sans-serif;cursor:pointer;transition:background-color 150ms}.ds-btn-dq:hover{background:var(--red-wash);color:var(--red)}.ds-btn-dq:focus-visible{outline:2px solid var(--ink);outline-offset:2px}"
+    },
+    {
+      "name": "Campo",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Campo de texto; al enfocar, el borde se dobla en tinta.",
+      "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"Apunta algo...\">",
+      "css": ".ds-input{width:100%;min-height:42px;padding:9px 12px;border:1px solid var(--rule-2);border-radius:8px;background:var(--paper);color:var(--ink);font:15px/1.5 Archivo,ui-sans-serif,system-ui,sans-serif;transition:border-color 150ms,box-shadow 150ms}.ds-input::placeholder{color:var(--ink-3)}.ds-input:focus-visible{outline:none;border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}"
+    },
+    {
+      "name": "Chip de fecha",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Elección rápida de fecha; pulsado, en tinta invertida.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">Hoy</button><button class=\"ds-chip\" aria-pressed=\"false\">Mañana</button><button class=\"ds-chip\" aria-pressed=\"false\">Sin fecha</button></div>",
+      "css": ".ds-chips{display:flex;gap:8px;flex-wrap:wrap}.ds-chip{min-height:36px;padding:0 14px;border:1px solid var(--rule-2);border-radius:8px;background:var(--paper);color:var(--ink);font:550 14px Archivo,ui-sans-serif,system-ui,sans-serif;cursor:pointer}.ds-chip:hover{background:var(--hover)}.ds-chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}.ds-chip:focus-visible{outline:2px solid var(--ink);outline-offset:2px}"
+    },
+    {
+      "name": "Navegación lateral",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Enlaces de la barra con contador; el de Hoy va en rojo si hay vencidas.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-link\" aria-current=\"page\" href=\"#\">Hoy <span class=\"ds-count ds-late\">5</span></a><a class=\"ds-nav-link\" href=\"#\">Próximas <span class=\"ds-count\">3</span></a><a class=\"ds-nav-link\" href=\"#\">Sin fecha <span class=\"ds-count\">2</span></a></nav>",
+      "css": ".ds-nav{display:grid;gap:2px;width:200px;font-family:Archivo,ui-sans-serif,system-ui,sans-serif}.ds-nav-link{display:flex;justify-content:space-between;align-items:center;min-height:36px;padding:0 10px;border-radius:6px;color:var(--ink-2);text-decoration:none;font-size:14.5px;transition:background-color 150ms,color 150ms}.ds-nav-link:hover{background:var(--hover);color:var(--ink)}.ds-nav-link[aria-current=page]{background:var(--hover);color:var(--ink);font-weight:650}.ds-nav-link:focus-visible{outline:2px solid var(--ink);outline-offset:2px}.ds-count{color:var(--ink-3);font-size:13px;font-weight:500;font-variant-numeric:tabular-nums}.ds-count.ds-late{color:var(--red)}"
+    },
+    {
+      "name": "Fila de tarea",
+      "kind": "custom",
+      "refersTo": "checkbox",
+      "description": "Check de tinta, título, prioridad en rojo y la raya doble del agente; hecha, tachada.",
+      "html": "<ul class=\"ds-tasks\"><li class=\"ds-task\"><input class=\"ds-ck\" type=\"checkbox\" aria-label=\"Hecha\"><span class=\"ds-title\">Revisar el PR antes de las 12</span><span class=\"ds-meta\"><span class=\"ds-prio\">Prioridad</span><span class=\"ds-agent\">Organizador</span></span></li><li class=\"ds-task ds-done\"><input class=\"ds-ck\" type=\"checkbox\" checked aria-label=\"Hecha\"><span class=\"ds-title\">Comprar pilas AAA</span><span class=\"ds-meta\"></span></li></ul>",
+      "css": ".ds-tasks{list-style:none;padding:0;margin:0;font-family:Archivo,ui-sans-serif,system-ui,sans-serif;max-width:560px}.ds-task{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;column-gap:14px;padding:12px 6px 12px 0;border-bottom:1px solid var(--rule)}.ds-ck{appearance:none;display:inline-grid;place-content:center;width:20px;height:20px;margin:2px 0 0;border:1.5px solid var(--ink);border-radius:5px;background:var(--paper);cursor:pointer;transition:background-color 160ms}.ds-ck:hover:not(:checked){background:var(--hover)}.ds-ck:checked{background:var(--ink)}.ds-ck:checked::before{content:'';width:10px;height:5px;border:solid var(--paper);border-width:0 0 2.5px 2.5px;transform:translateY(-1px) rotate(-45deg)}.ds-ck:focus-visible{outline:2px solid var(--ink);outline-offset:2px}.ds-title{font-size:16px;line-height:1.4;color:var(--ink)}.ds-done .ds-title{color:var(--ink-3);text-decoration:line-through 1.5px var(--ink-3)}.ds-meta{display:flex;gap:12px;align-items:center;padding-top:3px;font-size:12.5px;color:var(--ink-2);white-space:nowrap}.ds-prio{color:var(--red);font-weight:650}.ds-agent{display:inline-flex;align-items:center;gap:6px}.ds-agent::before{content:'';width:14px;height:5px;border-block:1.5px solid currentColor}"
+    },
+    {
+      "name": "Bloque de fecha",
+      "kind": "custom",
+      "refersTo": "display",
+      "description": "Perforación, numeral condensado, mes y contador, cerrado por un filete de 2 px; el trazo rojo tacha el día completo.",
+      "html": "<section class=\"ds-day ds-complete\"><div class=\"ds-perf\"></div><div class=\"ds-date\"><div class=\"ds-dt\"><span class=\"ds-num\">11</span><span class=\"ds-dm\"><span class=\"ds-month\">Diciembre</span><span class=\"ds-wd\">viernes · hoy</span></span></div><div class=\"ds-tally\"><b>7/7</b>hechas</div></div></section>",
+      "css": ".ds-day{font-family:Archivo,ui-sans-serif,system-ui,sans-serif;background:var(--paper);color:var(--ink);max-width:640px;padding-top:26px}.ds-perf{height:8px;margin:-26px 0 18px;background:radial-gradient(circle at 7px 0,var(--rule-2) 4px,transparent 4.6px) 0 0/16px 8px repeat-x}.ds-date{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:16px 0 22px;border-bottom:2px solid var(--ink)}.ds-dt{display:flex;align-items:flex-end;gap:22px}.ds-num{position:relative;display:inline-block;font-size:150px;font-weight:900;font-stretch:62%;line-height:.78;letter-spacing:-.035em;font-variant-numeric:lining-nums}.ds-num::after{content:'';position:absolute;left:-6%;right:-6%;top:56%;height:.05em;background:var(--red);border-radius:99px;transform:rotate(-5deg) scaleX(0);transform-origin:left center;transition:transform 520ms cubic-bezier(0.16,1,0.3,1) 120ms}.ds-complete .ds-num::after{transform:rotate(-5deg) scaleX(1)}.ds-dm{display:grid;gap:8px;padding-bottom:6px}.ds-month{font-size:26px;font-weight:800;font-stretch:75%;text-transform:uppercase;letter-spacing:.02em;line-height:1}.ds-wd{color:var(--ink-2);font-size:15px}.ds-tally{font-size:13px;color:var(--ink-2);text-align:right;line-height:1.2}.ds-tally b{display:block;font-size:30px;font-weight:700;font-stretch:75%;color:var(--ink);font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Aviso",
+      "kind": "custom",
+      "refersTo": "toast",
+      "description": "Pastilla de tinta que anuncia lo que acaba de hacer un agente.",
+      "html": "<div class=\"ds-toast\">Organizador ha añadido «Llamar al dentista»</div>",
+      "css": ".ds-toast{display:inline-block;max-width:460px;padding:11px 16px;border-radius:10px;background:var(--ink);color:var(--paper);font:14px/1.4 Archivo,ui-sans-serif,system-ui,sans-serif;box-shadow:0 12px 30px -12px rgb(0 0 0/.4)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "El calendario de taco",
+    "overview": "Cada día es una hoja de calendario de taco. La fecha no es un encabezado pequeño sobre una lista gris: es un numeral negro, condensado y enorme que hace de título, cerrado por un filete de 2 px, y la lista del día cuelga debajo como lo escrito en la hoja. Arriba de la hoja va una fila de perforaciones; al cambiar de día, la hoja se arranca por ellas.\n\nEl mundo es de papel y tinta. Papel blanco puro (u hoja negra con tinta hueso en oscuro), tinta casi negra y tres grises para lo secundario. No hay tarjetas, ni rellenos de color, ni iconos de estado: el estado se dibuja con la línea. Lo hecho se tacha, lo que dejó un agente lleva una raya doble delante de su nombre y el día completo se tacha con un trazo rojo sobre el numeral. Nada se rotula dos veces.\n\nLa densidad es la de una libreta: filas de 12 px separadas por filetes de 1 px, texto a 15–16 px y una sola columna de lectura de 820 px como máximo. El rojo de taco es escaso y siempre significa algo.",
+    "keyCharacteristics": [
+      "Numeral de Archivo a 900 de peso y 62 % de anchura como título de la vista del día.",
+      "El eje de anchura de Archivo hace la jerarquía: 62 % numeral, 70 % títulos de página, 75–80 % meses, marca y diálogos, 100 % interfaz.",
+      "Estado dibujado con línea: tachado, raya doble, trazo sobre el numeral, filetes de 1 y 2 px.",
+      "Rojo de taco reservado a lo atrasado, la prioridad, el domingo y el día completo.",
+      "Plano: papel sobre papel, sombra solo en lo que flota (diálogo, aviso, botón flotante, hoja de acceso).",
+      "Mismo sistema en claro y en oscuro, con `light-dark()` en cada token."
+    ],
+    "rules": [
+      {
+        "name": "The Domingo Rule",
+        "body": "El rojo de taco solo marca lo atrasado, la prioridad, el domingo y el día completo (más la marca y las señales funcionales de error, sin conexión y borrar). Nunca decora, nunca rellena una superficie y nunca colorea un enlace o un botón normal.",
+        "section": "colors"
+      },
+      {
+        "name": "The Papel y Tinta Rule",
+        "body": "No hay más color que el rojo. Lo secundario se resuelve con `ink-2` e `ink-3`, no con tonos nuevos.",
+        "section": "colors"
+      },
+      {
+        "name": "The Anchura Rule",
+        "body": "La jerarquía se hace con el eje `wdth` y el peso, nunca con otra familia. Cuanto más importante y más del taco, más estrecho: 62 % el numeral, 70 % las páginas, 75–85 % meses, marca, diálogos y bloques, 100 % todo lo demás.",
+        "section": "typography"
+      },
+      {
+        "name": "The Un Solo Numeral Rule",
+        "body": "El numeral gigante es el título de la vista del día y de la hoja de acceso. En las demás vistas solo aparece pequeño (52 px) como cabecera de cada día.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hoja Plana Rule",
+        "body": "Nada que viva dentro de la hoja tiene sombra. Las filas, las notas y los bloques se separan con filetes de 1 px.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** usar el numeral de Archivo a 900 y 62 % de anchura como título de la vista del día, cerrado por un filete de tinta de 2 px.",
+      "**Do** dibujar el estado con línea: tachado para lo hecho, raya doble para lo del agente, trazo rojo sobre el numeral para el día completo.",
+      "**Do** separar filas y bloques con filetes de 1 px (`rule`) en lugar de tarjetas o sombras.",
+      "**Do** declarar cada color nuevo como `light-dark()` en `:root` para que el modo oscuro sea el mismo sistema.",
+      "**Do** quitar el arranque de la hoja, el trazo del numeral y la entrada de diálogos con `prefers-reduced-motion`.",
+      "**Do** usar el eje de anchura para la jerarquía (62 / 70 / 75–85 / 100 %)."
+    ],
+    "donts": [
+      "**Don't** usar el rojo de taco fuera de lo atrasado, la prioridad, el domingo, el día completo, la marca y las señales de error, sin conexión y borrar.",
+      "**Don't** meter tareas o notas en tarjetas con sombra ni fondos de color.",
+      "**Don't** rotular dos veces un estado: si algo está tachado o firmado con la raya doble, no lleva además una etiqueta o un icono que diga lo mismo.",
+      "**Don't** añadir otra familia tipográfica para títulos; la jerarquía sale de Archivo.",
+      "**Don't** poner un encabezado «Hoy» pequeño sobre una lista gris en lugar del numeral."
+    ]
+  }
+}

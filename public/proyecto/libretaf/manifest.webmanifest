@@ -1,0 +1,16 @@
+{
+  "name": "LibretAF",
+  "short_name": "LibretAF",
+  "description": "Tareas y notas rápidas que tus agentes también pueden escribir.",
+  "lang": "es-ES",
+  "start_url": "/proyecto/libretaf/",
+  "scope": "/proyecto/libretaf/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

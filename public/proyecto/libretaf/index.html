@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script src="theme.js?v=1"></script>
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f0f0f" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="noindex">
+<meta name="description" content="Tareas con check y notas rápidas. Tus agentes también pueden escribir en ella con una clave de API.">
+<title>LibretAF</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="LibretAF">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css?v=5">
+<script src="app.js?v=3" type="module"></script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="1.5"/><path d="M15.5 8.5V5.5a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="M15 15l4.5 4.5"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.75"/></symbol>
+</svg>
+
+<!-- ============ Acceso ============ -->
+<main class="gate" id="gate" hidden>
+  <div class="gate-sheet">
+    <div class="perf" aria-hidden="true"></div>
+    <div class="gate-date" aria-hidden="true">
+      <span class="numeral" data-today-num>11</span>
+      <span class="gate-meta"><span class="month" data-today-month>Diciembre</span><span class="weekday" data-today-week>jueves</span></span>
+    </div>
+    <h1 class="gate-title">Libret<span>AF</span></h1>
+    <p class="gate-lede">Tareas y notas rápidas. Tus agentes también pueden escribir en ella.</p>
+
+    <div class="seg" role="group" aria-label="Qué quieres hacer">
+      <button type="button" class="seg-btn" data-mode="login" aria-pressed="true">Entrar</button>
+      <button type="button" class="seg-btn" data-mode="signup" aria-pressed="false">Crear cuenta</button>
+    </div>
+
+    <form class="gate-form" id="gate-form" novalidate>
+      <div class="field" data-only="signup" hidden>
+        <label for="g-name">Nombre</label>
+        <input id="g-name" name="name" type="text" autocomplete="name" maxlength="60" enterkeyhint="next">
+      </div>
+      <div class="field">
+        <label for="g-email">Correo</label>
+        <input id="g-email" name="username" type="email" autocomplete="username" spellcheck="false" required enterkeyhint="next">
+      </div>
+      <div class="field">
+        <label for="g-pass">Contraseña</label>
+        <div class="pass">
+          <input id="g-pass" name="password" type="password" autocomplete="current-password" minlength="8" required enterkeyhint="done">
+          <button type="button" class="icon-btn" id="g-show" aria-label="Mostrar la contraseña" aria-pressed="false"><svg><use href="#i-eye"/></svg></button>
+        </div>
+        <p class="hint" data-only="signup" hidden>Al menos 8 caracteres.</p>
+      </div>
+      <p class="form-error" id="gate-error" role="alert"></p>
+      <button class="btn primary wide" type="submit" id="gate-submit">Entrar</button>
+    </form>
+    <p class="gate-foot">Un proyecto de <a href="/">pedrogomez.dev</a></p>
+  </div>
+</main>
+
+<!-- ============ App ============ -->
+<div class="app" id="app" hidden>
+  <aside class="side" aria-label="Secciones">
+    <a class="brand" href="./">Libret<span>AF</span></a>
+    <nav class="nav">
+      <a href="#hoy" class="nav-link" data-nav="hoy">Hoy <span class="count" data-count="today"></span></a>
+      <a href="#proximas" class="nav-link" data-nav="proximas">Próximas <span class="count" data-count="upcoming"></span></a>
+      <a href="#sin-fecha" class="nav-link" data-nav="sin-fecha">Sin fecha <span class="count" data-count="nodate"></span></a>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <a href="#notas" class="nav-link" data-nav="notas">Notas <span class="count" data-count="notes"></span></a>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <a href="#ajustes" class="nav-link" data-nav="ajustes">Claves y ajustes</a>
+    </nav>
+    <div class="side-foot">
+      <span class="who" id="who"></span>
+      <span class="conn" id="conn" hidden>Sin conexión</span>
+    </div>
+  </aside>
+
+  <main class="main" id="main" tabindex="-1">
+    <!-- Día (Hoy y los días a los que se pasa con las flechas) -->
+    <section class="view sheet" id="v-day" data-view="hoy" aria-labelledby="day-title">
+      <div class="perf" aria-hidden="true"></div>
+      <header class="date-block">
+        <h1 class="date-title" id="day-title" tabindex="-1">
+          <span class="numeral" id="day-num"></span>
+          <span class="date-meta"><span class="month" id="day-month"></span><span class="weekday" id="day-week"></span><span class="fine" id="day-fine"></span></span>
+        </h1>
+        <div class="date-side">
+          <p class="tally" id="day-tally"></p>
+          <div class="stepper">
+            <button type="button" class="icon-btn" id="day-prev" aria-label="Día anterior"><svg><use href="#i-left"/></svg></button>
+            <button type="button" class="btn ghost small" id="day-today">Hoy</button>
+            <button type="button" class="icon-btn" id="day-next" aria-label="Día siguiente"><svg><use href="#i-right"/></svg></button>
+          </div>
+        </div>
+      </header>
+      <form class="add" data-add="day">
+        <label class="add-row"><svg class="add-icon" aria-hidden="true"><use href="#i-plus"/></svg>
+          <span class="visually-hidden">Nueva tarea</span>
+          <input name="title" type="text" maxlength="500" autocomplete="off" enterkeyhint="done" placeholder="Añadir tarea para hoy">
+        </label>
+      </form>
+      <div class="list-group" id="day-overdue" hidden>
+        <h2 class="visually-hidden">Atrasadas</h2>
+        <ul class="tasks" data-list="overdue"></ul>
+      </div>
+      <h2 class="visually-hidden" id="day-pending-title" hidden>Para este día</h2>
+      <ul class="tasks" data-list="day"></ul>
+      <div class="empty" id="day-empty" hidden></div>
+      <div class="list-group done-group" id="day-done" hidden>
+        <h2 class="visually-hidden">Hechas</h2>
+        <ul class="tasks" data-list="day-done"></ul>
+      </div>
+    </section>
+
+    <!-- Próximas -->
+    <section class="view sheet" id="v-upcoming" data-view="proximas" aria-labelledby="up-title" hidden>
+      <header class="page-head">
+        <h1 class="page-title" id="up-title" tabindex="-1">Próximas</h1>
+        <p class="tally" id="up-tally"></p>
+      </header>
+      <form class="add" data-add="upcoming">
+        <label class="add-row"><svg class="add-icon" aria-hidden="true"><use href="#i-plus"/></svg>
+          <span class="visually-hidden">Nueva tarea para mañana</span>
+          <input name="title" type="text" maxlength="500" autocomplete="off" enterkeyhint="done" placeholder="Añadir tarea para mañana">
+        </label>
+      </form>
+      <div id="up-groups"></div>
+      <div class="empty" id="up-empty" hidden></div>
+    </section>
+
+    <!-- Sin fecha -->
+    <section class="view sheet" id="v-nodate" data-view="sin-fecha" aria-labelledby="nd-title" hidden>
+      <header class="page-head">
+        <h1 class="page-title" id="nd-title" tabindex="-1">Sin fecha</h1>
+        <p class="tally" id="nd-tally"></p>
+      </header>
+      <form class="add" data-add="nodate">
+        <label class="add-row"><svg class="add-icon" aria-hidden="true"><use href="#i-plus"/></svg>
+          <span class="visually-hidden">Nueva tarea sin fecha</span>
+          <input name="title" type="text" maxlength="500" autocomplete="off" enterkeyhint="done" placeholder="Añadir tarea sin fecha">
+        </label>
+      </form>
+      <ul class="tasks" data-list="nodate"></ul>
+      <div class="empty" id="nd-empty" hidden></div>
+      <div class="list-group done-group" id="nd-done" hidden>
+        <h2 class="visually-hidden">Hechas</h2>
+        <ul class="tasks" data-list="nodate-done"></ul>
+      </div>
+    </section>
+
+    <!-- Notas a pantalla completa -->
+    <section class="view sheet" id="v-notes" data-view="notas" aria-labelledby="notes-title" hidden>
+      <header class="page-head">
+        <h1 class="page-title" id="notes-title" tabindex="-1">Notas</h1>
+        <label class="search"><svg aria-hidden="true"><use href="#i-search"/></svg>
+          <span class="visually-hidden">Buscar en las notas</span>
+          <input type="search" id="notes-q" placeholder="Buscar" enterkeyhint="search" autocomplete="off">
+        </label>
+      </header>
+      <form class="quick" data-quick="full">
+        <label class="visually-hidden" for="quick-full">Nota rápida</label>
+        <textarea id="quick-full" name="text" rows="2" maxlength="20000" placeholder="Apunta algo… Intro guarda"></textarea>
+      </form>
+      <ul class="notes wide" data-notes="full"></ul>
+      <div class="empty" id="notes-empty" hidden></div>
+    </section>
+
+    <!-- Claves y ajustes -->
+    <section class="view sheet" id="v-settings" data-view="ajustes" aria-labelledby="set-title" hidden>
+      <header class="page-head">
+        <h1 class="page-title" id="set-title" tabindex="-1">Claves y ajustes</h1>
+      </header>
+
+      <section class="block" aria-labelledby="keys-title">
+        <h2 class="block-title" id="keys-title">Claves de API</h2>
+        <p class="block-lede">Con una clave, un agente puede leer y escribir tus tareas y notas. Lo que haga aparece al momento aquí, firmado con el nombre de la clave.</p>
+        <form class="inline-form" id="key-form">
+          <label class="visually-hidden" for="key-label">Nombre de la clave</label>
+          <input id="key-label" name="label" type="text" maxlength="40" placeholder="Nombre del agente, p. ej. Organizador" autocomplete="off" required>
+          <button class="btn primary" type="submit">Crear clave</button>
+        </form>
+        <p class="form-error" id="key-error" role="alert"></p>
+        <ul class="keys" id="keys"></ul>
+      </section>
+
+      <section class="block" aria-labelledby="api-title">
+        <h2 class="block-title" id="api-title">Cómo la usa un agente</h2>
+        <p class="block-lede">Manda la clave en la cabecera <code>Authorization: Bearer</code>. Las fechas van como <code>AAAA-MM-DD</code>, <code>"today"</code> o <code>"tomorrow"</code>, y «hoy» es el de tu zona horaria (<span data-tz></span>).</p>
+        <div class="code">
+          <div class="code-head"><span>Leer el día</span><button type="button" class="icon-btn" data-copy="c1" aria-label="Copiar el ejemplo"><svg><use href="#i-copy"/></svg></button></div>
+          <pre id="c1"><code>curl <span data-origin></span>/today \
+  -H "Authorization: Bearer $LIBRETAF_KEY"</code></pre>
+        </div>
+        <div class="code">
+          <div class="code-head"><span>Añadir tareas</span><button type="button" class="icon-btn" data-copy="c2" aria-label="Copiar el ejemplo"><svg><use href="#i-copy"/></svg></button></div>
+          <pre id="c2"><code>curl -X POST <span data-origin></span>/tasks \
+  -H "Authorization: Bearer $LIBRETAF_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"tasks":[{"title":"Revisar el correo","due":"today","priority":true},
+              {"title":"Llamar al banco","due":"tomorrow"}]}'</code></pre>
+        </div>
+        <div class="code">
+          <div class="code-head"><span>Completar una tarea y apuntar una nota</span><button type="button" class="icon-btn" data-copy="c3" aria-label="Copiar el ejemplo"><svg><use href="#i-copy"/></svg></button></div>
+          <pre id="c3"><code>curl -X PATCH <span data-origin></span>/tasks/42 \
+  -H "Authorization: Bearer $LIBRETAF_KEY" \
+  -H "Content-Type: application/json" -d '{"done":true}'
+
+curl -X POST <span data-origin></span>/notes \
+  -H "Authorization: Bearer $LIBRETAF_KEY" \
+  -H "Content-Type: application/json" -d '{"text":"Resumen del día…"}'</code></pre>
+        </div>
+        <table class="routes">
+          <caption class="visually-hidden">Rutas de la API</caption>
+          <thead><tr><th scope="col">Método</th><th scope="col">Ruta</th><th scope="col">Qué hace</th></tr></thead>
+          <tbody>
+            <tr><td>GET</td><td>/today</td><td>Tareas de hoy y atrasadas, próximas y últimas notas</td></tr>
+            <tr><td>GET</td><td>/tasks?view=</td><td><code>today</code>, <code>upcoming</code>, <code>nodate</code>, <code>done</code> o <code>all</code></td></tr>
+            <tr><td>POST</td><td>/tasks</td><td><code>{ title, due, priority, detail }</code>, o <code>{ tasks: [ … ] }</code> con hasta 50</td></tr>
+            <tr><td>PATCH</td><td>/tasks/:id</td><td>Cambia título, fecha, prioridad, detalle o <code>done</code></td></tr>
+            <tr><td>DELETE</td><td>/tasks/:id</td><td>Borra la tarea</td></tr>
+            <tr><td>POST</td><td>/tasks/reorder</td><td><code>{ ids: [ … ] }</code> en el orden nuevo</td></tr>
+            <tr><td>GET</td><td>/notes?q=</td><td>Lista o busca notas</td></tr>
+            <tr><td>POST</td><td>/notes</td><td><code>{ text, pinned }</code></td></tr>
+            <tr><td>PATCH</td><td>/notes/:id</td><td>Cambia el texto o la fija</td></tr>
+            <tr><td>DELETE</td><td>/notes/:id</td><td>Borra la nota</td></tr>
+          </tbody>
+        </table>
+        <p class="block-lede small">La ruta <code>GET <span data-origin></span></code> devuelve este índice en JSON. Límite: 120 peticiones por minuto y clave.</p>
+      </section>
+
+      <section class="block" aria-labelledby="look-title">
+        <h2 class="block-title" id="look-title">Aspecto</h2>
+        <fieldset class="radios">
+          <legend class="visually-hidden">Tema</legend>
+          <label><input type="radio" name="scheme" value="light dark"> Como el sistema <span class="muted" id="scheme-now"></span></label>
+          <label><input type="radio" name="scheme" value="light"> Claro</label>
+          <label><input type="radio" name="scheme" value="dark"> Oscuro</label>
+        </fieldset>
+      </section>
+
+      <section class="block" aria-labelledby="acc-title">
+        <h2 class="block-title" id="acc-title">Cuenta</h2>
+        <form class="inline-form" id="name-form">
+          <label class="visually-hidden" for="acc-name">Tu nombre</label>
+          <input id="acc-name" name="name" type="text" maxlength="60" autocomplete="name" placeholder="Tu nombre">
+          <button class="btn" type="submit">Guardar</button>
+        </form>
+        <p class="block-lede small" id="acc-email"></p>
+        <div class="acc-actions">
+          <button type="button" class="btn" id="logout">Cerrar sesión</button>
+          <button type="button" class="btn danger-quiet" id="delete-account">Borrar la cuenta</button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- Notas rápidas, al lado en pantallas anchas -->
+  <aside class="notes-col" aria-labelledby="qn-title">
+    <h2 class="col-title" id="qn-title">Notas rápidas</h2>
+    <form class="quick" data-quick="side">
+      <label class="visually-hidden" for="quick-side">Nota rápida</label>
+      <textarea id="quick-side" name="text" rows="2" maxlength="20000" placeholder="Apunta algo…"></textarea>
+    </form>
+    <ul class="notes" data-notes="side"></ul>
+    <a class="col-more" href="#notas" id="notes-more" hidden>Ver todas las notas</a>
+  </aside>
+
+  <nav class="tabs" aria-label="Secciones">
+    <a href="#hoy" class="tab" data-nav="hoy">Hoy</a>
+    <a href="#proximas" class="tab" data-nav="proximas">Próximas</a>
+    <a href="#sin-fecha" class="tab" data-nav="sin-fecha">Sin fecha</a>
+    <a href="#notas" class="tab" data-nav="notas">Notas</a>
+    <a href="#ajustes" class="tab" data-nav="ajustes">Ajustes</a>
+  </nav>
+  <button type="button" class="fab" id="fab" aria-label="Añadir"><svg><use href="#i-plus"/></svg></button>
+</div>
+
+<!-- Editar tarea -->
+<dialog class="dlg" id="task-dlg" aria-labelledby="task-dlg-title" closedby="any">
+  <form method="dialog" id="task-form">
+    <div class="dlg-head">
+      <h1 class="dlg-title" id="task-dlg-title">Tarea</h1>
+      <button class="icon-btn" value="cancel" formnovalidate aria-label="Cerrar"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <p class="dlg-source" id="task-source"></p>
+    <div class="field">
+      <label for="t-title">Título</label>
+      <input id="t-title" name="title" type="text" maxlength="500" required autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="t-detail">Detalle</label>
+      <textarea id="t-detail" name="detail" rows="3" maxlength="5000"></textarea>
+    </div>
+    <fieldset class="field">
+      <legend>Fecha</legend>
+      <div class="chips">
+        <button type="button" class="chip" data-due="today">Hoy</button>
+        <button type="button" class="chip" data-due="tomorrow">Mañana</button>
+        <button type="button" class="chip" data-due="none">Sin fecha</button>
+        <label class="visually-hidden" for="t-due">Otra fecha</label>
+        <input id="t-due" name="due" type="date" class="chip-date">
+      </div>
+    </fieldset>
+    <label class="check-line"><input type="checkbox" class="ck" name="priority" id="t-priority"> Con prioridad</label>
+    <div class="dlg-actions">
+      <button type="button" class="btn danger-quiet" id="t-delete">Borrar</button>
+      <span class="spacer"></span>
+      <button class="btn" value="cancel" formnovalidate>Cancelar</button>
+      <button class="btn primary" value="save">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Editar nota -->
+<dialog class="dlg" id="note-dlg" aria-labelledby="note-dlg-title" closedby="any">
+  <form method="dialog" id="note-form">
+    <div class="dlg-head">
+      <h1 class="dlg-title" id="note-dlg-title">Nota</h1>
+      <button class="icon-btn" value="cancel" formnovalidate aria-label="Cerrar"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <p class="dlg-source" id="note-source"></p>
+    <div class="field">
+      <label class="visually-hidden" for="n-text">Texto</label>
+      <textarea id="n-text" name="text" rows="8" maxlength="20000" required></textarea>
+    </div>
+    <label class="check-line"><input type="checkbox" class="ck" name="pinned" id="n-pinned"> Fijada arriba</label>
+    <div class="dlg-actions">
+      <button type="button" class="btn danger-quiet" id="n-delete">Borrar</button>
+      <span class="spacer"></span>
+      <button class="btn" value="cancel" formnovalidate>Cancelar</button>
+      <button class="btn primary" value="save">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Clave recién creada -->
+<dialog class="dlg" id="key-dlg" aria-labelledby="key-dlg-title">
+  <form method="dialog">
+    <div class="dlg-head"><h1 class="dlg-title" id="key-dlg-title">Tu clave nueva</h1></div>
+    <p class="block-lede">Cópiala ahora: no se vuelve a enseñar. Si la pierdes, revócala y crea otra.</p>
+    <div class="key-reveal">
+      <code id="key-value"></code>
+      <button type="button" class="btn" id="key-copy"><svg aria-hidden="true"><use href="#i-copy"/></svg> Copiar</button>
+    </div>
+    <div class="dlg-actions"><span class="spacer"></span><button class="btn primary" value="ok" autofocus>Ya la he guardado</button></div>
+  </form>
+</dialog>
+
+<!-- Confirmaciones -->
+<dialog class="dlg small" id="confirm-dlg" aria-labelledby="confirm-title">
+  <form method="dialog">
+    <h1 class="dlg-title" id="confirm-title"></h1>
+    <input type="text" class="visually-hidden" autocomplete="username" id="confirm-user" tabindex="-1" aria-hidden="true">
+    <p class="block-lede" id="confirm-text"></p>
+    <div class="field" id="confirm-pass-field" hidden>
+      <label for="confirm-pass">Tu contraseña</label>
+      <input id="confirm-pass" type="password" autocomplete="current-password">
+    </div>
+    <div class="dlg-actions">
+      <span class="spacer"></span>
+      <button class="btn" value="cancel" autofocus>Cancelar</button>
+      <button class="btn danger" value="ok" id="confirm-ok">Borrar</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

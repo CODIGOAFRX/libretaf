@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "libretaf",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  // Igual que consigna: el Worker reclama la ruta en la zona de Cloudflare, sin pasar por Vercel.
+  "routes": [
+    { "pattern": "pedrogomez.dev/proyecto/libretaf*", "zone_name": "pedrogomez.dev" },
+    { "pattern": "www.pedrogomez.dev/proyecto/libretaf*", "zone_name": "pedrogomez.dev" }
+  ],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "libretaf-db",
+      "database_id": "de085c40-ea40-48f8-ba4a-f734335280bc",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "LIBRETA", "class_name": "Libreta" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Libreta"] }],
+  "observability": { "enabled": true }
+}

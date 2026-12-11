@@ -1,0 +1,22 @@
+{
+  "name": "libretaf",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Tareas y notas rápidas que tus agentes también pueden escribir. pedrogomez.dev/proyecto/libretaf",
+  "scripts": {
+    "dev": "wrangler dev --port 8788 --infer-origin-from-routes=false",
+    "deploy": "wrangler deploy",
+    "db:migrate": "wrangler d1 migrations apply libretaf-db --remote",
+    "db:migrate:local": "wrangler d1 migrations apply libretaf-db --local",
+    "check": "node --check src/index.js && node --check src/libreta.js && node --check public/proyecto/libretaf/app.js && node --check public/proyecto/libretaf/theme.js"
+  },
+  "devDependencies": {
+    "wrangler": "^4.50.0"
+  },
+  "allowScripts": {
+    "workerd@1.20261208.1": true,
+    "esbuild@0.28.2": true,
+    "sharp@0.35.5": true
+  }
+}
