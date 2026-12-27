@@ -283,6 +283,7 @@ input:-webkit-autofill { -webkit-text-fill-color: var(--ink); box-shadow: 0 0 0 
   border: 0; padding: 14px 0; min-height: 52px; background: transparent; font-size: 16px; box-shadow: none !important;
   &:focus-visible { outline: none; }
 }
+.add:focus-within { border-bottom-color: var(--ink); }
 .add:focus-within .add-icon { color: var(--ink); }
 
 /* ---------- tareas ---------- */
