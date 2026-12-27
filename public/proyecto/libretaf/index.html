@@ -17,8 +17,9 @@
 <meta name="apple-mobile-web-app-title" content="LibretAF">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="app.css?v=8">
-<script src="app.js?v=5" type="module"></script>
+<link rel="stylesheet" href="app.css?v=9">
+<link rel="stylesheet" href="transiciones.css?v=1">
+<script src="app.js?v=6" type="module"></script>
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" focusable="false">
@@ -26,7 +27,8 @@
   <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol>
   <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
-  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="1.5"/><path d="M15.5 8.5V5.5a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="1.5"/><path d="M15.5 8.5V5.5a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="M15 15l4.5 4.5"/></symbol>
   <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.75"/></symbol>
 </svg>
@@ -75,7 +77,7 @@
 <div class="app" id="app" hidden>
   <aside class="side" aria-label="Secciones">
     <a class="brand" href="./">Libret<span>AF</span></a>
-    <nav class="nav">
+    <nav class="nav" data-barra="secciones">
       <a href="#hoy" class="nav-link" data-nav="hoy">Hoy <span class="count" data-count="today"></span></a>
       <a href="#proximas" class="nav-link" data-nav="proximas">Próximas <span class="count" data-count="upcoming"></span></a>
       <a href="#sin-fecha" class="nav-link" data-nav="sin-fecha">Sin fecha <span class="count" data-count="nodate"></span></a>
@@ -206,12 +208,12 @@
         <h2 class="block-title" id="api-title">Cómo la usa un agente</h2>
         <p class="block-lede">Manda la clave en la cabecera <code>Authorization: Bearer</code>. Las fechas van como <code>AAAA-MM-DD</code>, <code>"today"</code> o <code>"tomorrow"</code>, y «hoy» es el de tu zona horaria (<span data-tz></span>).</p>
         <div class="code">
-          <div class="code-head"><span>Leer el día</span><button type="button" class="icon-btn" data-copy="c1" aria-label="Copiar el ejemplo"><svg><use href="#i-copy"/></svg></button></div>
+          <div class="code-head"><span>Leer el día</span><button type="button" class="icon-btn" data-copy="c1" aria-label="Copiar el ejemplo"><span class="copia"><svg><use href="#i-copy"/></svg><svg><use href="#i-check"/></svg></span></button></div>
           <pre id="c1"><code>curl <span data-origin></span>/today \
   -H "Authorization: Bearer $LIBRETAF_KEY"</code></pre>
         </div>
         <div class="code">
-          <div class="code-head"><span>Añadir tareas</span><button type="button" class="icon-btn" data-copy="c2" aria-label="Copiar el ejemplo"><svg><use href="#i-copy"/></svg></button></div>
+          <div class="code-head"><span>Añadir tareas</span><button type="button" class="icon-btn" data-copy="c2" aria-label="Copiar el ejemplo"><span class="copia"><svg><use href="#i-copy"/></svg><svg><use href="#i-check"/></svg></span></button></div>
           <pre id="c2"><code>curl -X POST <span data-origin></span>/tasks \
   -H "Authorization: Bearer $LIBRETAF_KEY" \
   -H "Content-Type: application/json" \
@@ -219,7 +221,7 @@
               {"title":"Llamar al banco","due":"tomorrow"}]}'</code></pre>
         </div>
         <div class="code">
-          <div class="code-head"><span>Completar una tarea y apuntar una nota</span><button type="button" class="icon-btn" data-copy="c3" aria-label="Copiar el ejemplo"><svg><use href="#i-copy"/></svg></button></div>
+          <div class="code-head"><span>Completar una tarea y apuntar una nota</span><button type="button" class="icon-btn" data-copy="c3" aria-label="Copiar el ejemplo"><span class="copia"><svg><use href="#i-copy"/></svg><svg><use href="#i-check"/></svg></span></button></div>
           <pre id="c3"><code>curl -X PATCH <span data-origin></span>/tasks/42 \
   -H "Authorization: Bearer $LIBRETAF_KEY" \
   -H "Content-Type: application/json" -d '{"done":true}'
@@ -358,7 +360,7 @@ curl -X POST <span data-origin></span>/notes \
     <p class="block-lede">Cópiala ahora: no se vuelve a enseñar. Si la pierdes, revócala y crea otra.</p>
     <div class="key-reveal">
       <code id="key-value"></code>
-      <button type="button" class="btn" id="key-copy"><svg aria-hidden="true"><use href="#i-copy"/></svg> Copiar</button>
+      <button type="button" class="btn" id="key-copy"><svg aria-hidden="true"><use href="#i-copy"/></svg> <span>Copiar</span></button>
     </div>
     <div class="dlg-actions"><span class="spacer"></span><button class="btn primary" value="ok" autofocus>Ya la he guardado</button></div>
   </form>

@@ -1,6 +1,8 @@
 // LibretAF: tareas y notas rápidas. Todo el estado vive en memoria y se mantiene al día por WebSocket,
 // así que lo que escribe un agente por la API aparece aquí sin recargar.
 
+import { agitar, cambiarTexto, copiado, mirar, ponerCifra, repintarFilas, salir } from './transiciones.js';
+
 const API = new URL('api', location.href.replace(/[?#].*$/, '').replace(/[^/]*$/, '')).pathname;
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -140,10 +142,17 @@ function el(tag, props = {}, ...children) {
     return node;
 }
 
+let ticked = { id: 0, at: 0 };
 function taskItem(task, { showDue = false, draggable = false, late = false } = {}) {
     const agent = agentName(task.source);
     const checkbox = el('input', { type: 'checkbox', class: 'ck', 'aria-label': task.done ? `Marcar como pendiente: ${task.title}` : `Completar: ${task.title}`, dataset: { focus: `ck-${task.id}` } });
     checkbox.checked = task.done;
+    // La fila se pinta de nuevo al marcarla (y otra vez al contestar el servidor): el trazo sigue por donde iba.
+    const age = performance.now() - ticked.at;
+    if (ticked.id === task.id && task.done && age < 400) {
+        checkbox.classList.add('recien');
+        checkbox.style.setProperty('--check-edad', `${-Math.round(age)}ms`);
+    }
     checkbox.addEventListener('change', () => toggleTask(task.id, checkbox.checked));
     const meta = el('div', { class: 'task-meta' },
         task.priority && !task.done ? el('span', { class: 'prio', text: 'Prioridad' }) : null,
@@ -151,7 +160,7 @@ function taskItem(task, { showDue = false, draggable = false, late = false } = {
         agent ? el('span', { class: 'agent', title: `Lo añadió ${agent}` }, el('span', { text: agent })) : null
     );
     const item = el('li', {
-        class: `task${task.done ? ' done' : ''}`, dataset: { id: task.id },
+        class: `task${task.done ? ' done' : ''}`, dataset: { id: task.id, fila: `t${task.id}` },
         draggable: draggable ? 'true' : null
     },
     checkbox,
@@ -290,9 +299,9 @@ function renderNodate() {
     if (!empty.hidden) empty.replaceChildren(el('strong', { text: 'Todo tiene fecha.' }), 'Aquí van las cosas que harás algún día, sin prisa.');
 }
 
-function noteItem(note) {
+function noteItem(note, full = false) {
     const agent = agentName(note.source);
-    return el('li', { class: 'note', dataset: { id: note.id } },
+    return el('li', { class: 'note', dataset: { id: note.id, fila: `n${full ? 'f' : ''}${note.id}` } },
         el('button', { type: 'button', onclick: () => openNote(note.id), dataset: { focus: `n-${note.id}` } },
             el('span', { class: 'note-text', text: note.text }),
             el('span', { class: 'note-meta' },
@@ -311,12 +320,12 @@ function sortedNotes() {
 function renderNotes() {
     const notes = sortedNotes();
     const side = notes.slice(0, 12);
-    $('[data-notes="side"]').replaceChildren(...side.map(noteItem));
+    $('[data-notes="side"]').replaceChildren(...side.map(note => noteItem(note)));
     $('#notes-more').hidden = notes.length <= side.length;
     if (state.view === 'notas') {
         const q = state.noteQuery.trim().toLowerCase();
         const shown = q ? notes.filter(note => note.text.toLowerCase().includes(q)) : notes;
-        $('[data-notes="full"]').replaceChildren(...shown.map(noteItem));
+        $('[data-notes="full"]').replaceChildren(...shown.map(note => noteItem(note, true)));
         const empty = $('#notes-empty');
         empty.hidden = shown.length > 0;
         if (!empty.hidden) {
@@ -344,7 +353,7 @@ function renderCounts() {
     const c = counts();
     for (const node of $$('[data-count]')) {
         const value = c[node.dataset.count];
-        node.textContent = value ? String(value) : '';
+        ponerCifra(node, value ? String(value) : '');
         node.classList.toggle('late', node.dataset.count === 'today' && c.late > 0);
     }
     document.title = c.today ? `(${c.today}) LibretAF` : 'LibretAF';
@@ -354,10 +363,12 @@ function render() {
     // Devuelve el foco al mismo control tras repintar (el checkbox que se acaba de tocar, por ejemplo).
     const focusKey = document.activeElement?.dataset?.focus;
     renderCounts();
-    if (state.view === 'hoy') renderDay();
-    if (state.view === 'proximas') renderUpcoming();
-    if (state.view === 'sin-fecha') renderNodate();
-    renderNotes();
+    repintarFilas($('#app'), () => {
+        if (state.view === 'hoy') renderDay();
+        if (state.view === 'proximas') renderUpcoming();
+        if (state.view === 'sin-fecha') renderNodate();
+        renderNotes();
+    });
     if (focusKey) $(`[data-focus="${focusKey}"]`)?.focus({ preventScroll: true });
 }
 
@@ -379,7 +390,13 @@ function applyRoute({ focus = true } = {}) {
     const nextDay = state.day || state.today;
 
     const switchView = () => {
-        for (const [name, selector] of Object.entries(VIEWS)) $(selector).hidden = name !== view;
+        const order = Object.keys(VIEWS), forward = order.indexOf(view) >= order.indexOf(previous.view);
+        for (const [name, selector] of Object.entries(VIEWS)) {
+            const node = $(selector);
+            node.hidden = name !== view;
+            node.classList.remove('pasa-adelante', 'pasa-atras');
+            if (previous.view && previous.view !== view && name === view) node.classList.add(forward ? 'pasa-adelante' : 'pasa-atras');
+        }
         $('#app').dataset.view = view;
         for (const link of $$('[data-nav]')) {
             if (link.dataset.nav === view) link.setAttribute('aria-current', 'page');
@@ -441,6 +458,7 @@ async function addTask(form) {
 async function toggleTask(id, done) {
     const task = state.tasks.get(id);
     if (!task) return;
+    ticked = { id, at: performance.now() };
     const body = { done };
     // Una atrasada que se completa hoy pasa a hoy: así aparece en las hechas del día.
     if (done && task.due && task.due < state.today && state.view === 'hoy' && !state.day) body.due = state.today;
@@ -521,6 +539,7 @@ async function deleteTask() {
     const task = state.tasks.get(editing);
     $('#task-dlg').close();
     if (!task) return;
+    await salir($(`.task[data-id="${task.id}"]`));
     state.tasks.delete(task.id);
     render();
     try {
@@ -565,6 +584,7 @@ async function deleteNote() {
     const note = state.notes.get(editingNote);
     $('#note-dlg').close();
     if (!note) return;
+    await Promise.all($$(`.note[data-id="${note.id}"]`).map(salir));
     state.notes.delete(note.id);
     render();
     try {
@@ -672,7 +692,7 @@ async function createKey(form) {
         renderKeys();
         input.value = '';
         $('#key-value').textContent = key;
-        $('#key-copy').replaceChildren(svgUse('i-copy'), ' Copiar');
+        $('#key-copy span').textContent = 'Copiar';
         $('#key-dlg').showModal();
     } catch (error) {
         $('#key-error').textContent = error.message;
@@ -912,10 +932,11 @@ $('#gate-form').addEventListener('submit', async event => {
     error.textContent = '';
     const username = $('#g-email').value.trim();
     const password = $('#g-pass').value;
-    if (!$('#g-email').checkValidity()) { error.textContent = 'Escribe un correo válido.'; $('#g-email').focus(); return; }
-    if (password.length < 8) { error.textContent = 'La contraseña tiene al menos 8 caracteres.'; $('#g-pass').focus(); return; }
+    if (!$('#g-email').checkValidity()) { error.textContent = 'Escribe un correo válido.'; $('#g-email').focus(); agitar($('#g-email')); return; }
+    if (password.length < 8) { error.textContent = 'La contraseña tiene al menos 8 caracteres.'; $('#g-pass').focus(); agitar($('#g-pass')); return; }
     const button = $('#gate-submit');
     button.disabled = true;
+    button.setAttribute('aria-busy', 'true');
     try {
         const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
         const body = { username, password, tz };
@@ -929,6 +950,7 @@ $('#gate-form').addEventListener('submit', async event => {
         error.textContent = err.message;
     } finally {
         button.disabled = false;
+        button.removeAttribute('aria-busy');
     }
 });
 
@@ -1004,7 +1026,7 @@ $('#key-form').addEventListener('submit', event => { event.preventDefault(); cre
 $('#key-copy').addEventListener('click', async () => {
     try {
         await navigator.clipboard.writeText($('#key-value').textContent);
-        $('#key-copy').replaceChildren(svgUse('i-copy'), ' Copiada');
+        cambiarTexto($('#key-copy span'), 'Copiada', 1500);
     } catch {
         toast('No se ha podido copiar: selecciónala y cópiala a mano.');
     }
@@ -1013,6 +1035,7 @@ for (const button of $$('[data-copy]')) {
     button.addEventListener('click', async () => {
         try {
             await navigator.clipboard.writeText($(`#${button.dataset.copy}`).textContent);
+            copiado(button);
             toast('Ejemplo copiado');
         } catch {
             toast('No se ha podido copiar');
@@ -1091,4 +1114,5 @@ if (!('closedBy' in HTMLDialogElement.prototype)) {
     }
 }
 
+mirar($('#app'));
 boot();
