@@ -55,3 +55,5 @@ npm run db:migrate:local
 npx wrangler dev --port 8788 --infer-origin-from-routes=false --local-protocol http
 npm run check
 ```
+
+© 2027 Pedro Gómez
